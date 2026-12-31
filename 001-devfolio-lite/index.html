@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="description"
+            content="DevFolio Lite — Trang portfolio cá nhân chuẩn responsive với tông màu pastel, chế độ Sáng/Tối và hỗ trợ song ngữ Việt – Anh." />
+      <title>DevFolio Lite | Hồ Sơ Năng Lực Cá Nhân</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+            rel="stylesheet" />
+      <link rel="stylesheet" href="style.css" />
+      <script src="i18n.js" defer></script>
+</head>
+
+<body id="top">
+      <!-- Pure CSS Light/Dark Theme Toggle (mặc định: Sáng; bật: Tối) -->
+      <input type="checkbox" id="theme-toggle" class="theme-toggle" aria-label="Chuyển đổi chế độ Sáng và Tối"
+            data-i18n-aria="aria.themeToggle" />
+
+      <div class="app">
+            <!-- Thanh màu pastel trang trí trên cùng -->
+            <div class="pastel-ribbon" aria-hidden="true"></div>
+
+            <!-- ===================== HEADER & NAVBAR ===================== -->
+            <header class="site-header">
+                  <div class="container nav-wrapper">
+                        <a href="#top" class="brand" aria-label="DevFolio Lite — Trang chủ"
+                              data-i18n-aria="aria.brandHome">
+                              <span class="brand-dots" aria-hidden="true">
+                                    <span class="dot dot-pink"></span>
+                                    <span class="dot dot-purple"></span>
+                                    <span class="dot dot-sky"></span>
+                                    <span class="dot dot-green"></span>
+                                    <span class="dot dot-red"></span>
+                              </span>
+                              <span>DevFolio <span class="brand-accent">Lite</span></span>
+                        </a>
+
+                        <div class="nav-controls">
+                              <!-- Bộ chuyển đổi ngôn ngữ VI / EN -->
+                              <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ hiển thị"
+                                    data-i18n-aria="aria.langSwitch">
+                                    <button type="button" class="lang-btn is-active" data-lang-btn="vi"
+                                          aria-pressed="true" lang="vi">VI</button>
+                                    <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false"
+                                          lang="en">EN</button>
+                              </div>
+
+                              <!-- Nút chuyển chế độ Sáng / Tối -->
+                              <label for="theme-toggle" class="theme-switch" title="Chuyển chế độ Sáng / Tối"
+                                    data-i18n-title="aria.themeSwitchTitle">
+                                    <span class="theme-icon icon-sun" aria-hidden="true">&#9728;</span>
+                                    <span class="theme-knob" aria-hidden="true"></span>
+                                    <span class="theme-icon icon-moon" aria-hidden="true">&#9790;</span>
+                                    <span class="theme-label-light" data-i18n="theme.light">Sáng</span>
+                                    <span class="theme-label-dark" data-i18n="theme.dark">Tối</span>
+                              </label>
+
+                              <!-- Pure CSS Mobile Menu Toggle -->
+                              <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Mở menu điều hướng"
+                                    data-i18n-aria="aria.navToggle" />
+                              <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                              </label>
+
+                              <nav class="site-nav" aria-label="Điều hướng chính" data-i18n-aria="aria.mainNav">
+                                    <ul class="nav-list">
+                                          <li><a href="#about" class="nav-link" data-i18n="nav.about">Giới thiệu</a>
+                                          </li>
+                                          <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Kỹ năng</a></li>
+                                          <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Dự án</a>
+                                          </li>
+                                          <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Học vấn
+                                                      &amp; Kinh nghiệm</a></li>
+                                          <li><a href="#contact" class="nav-link nav-cta" data-i18n="nav.contact">Liên
+                                                      hệ</a></li>
+                                    </ul>
+                              </nav>
+                        </div>
+                  </div>
+            </header>
+
+            <main>
+                  <!-- ===================== HERO SECTION ===================== -->
+                  <section class="hero section">
+                        <div class="container hero-grid">
+                              <div class="hero-content">
+                                    <p class="hero-badge">
+                                          <span class="status-dot" aria-hidden="true"></span>
+                                          <span data-i18n="hero.badge">Xin chào, tôi là Nhựt Linh</span>
+                                    </p>
+                                    <h1 class="hero-title">
+                                          <span class="gradient-text" data-i18n="hero.title">XIN CHÀO!</span>
+                                    </h1>
+                                    <p class="hero-role" data-i18n-html="hero.roleHtml">
+                                          Vai trò / Chuyên môn: <strong>...</strong>
+                                    </p>
+                                    <p class="hero-description" data-i18n="hero.description"></p>
+                                    <div class="hero-actions">
+                                          <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Xem
+                                                dự án</a>
+                                          <a href="#contact" class="btn btn-outline" data-i18n="hero.ctaContact">Liên hệ
+                                                với tôi</a>
+                                    </div>
+                                    <div class="hero-meta">
+                                          <div class="meta-item meta-pink">
+                                                <span class="meta-value">03</span>
+                                                <span class="meta-label" data-i18n="hero.metaExp">Năm kinh nghiệm</span>
+                                          </div>
+                                          <div class="meta-item meta-sky">
+                                                <span class="meta-value">36</span>
+                                                <span class="meta-label" data-i18n="hero.metaProjects">Dự án hoàn
+                                                      thành</span>
+                                          </div>
+                                          <div class="meta-item meta-green">
+                                                <span class="meta-value">10</span>
+                                                <span class="meta-label" data-i18n="hero.metaSkills">Kỹ năng cốt
+                                                      lõi</span>
+                                          </div>
+                                    </div>
+                              </div>
+
+                              <div class="hero-visual">
+                                    <div class="avatar-card">
+                                          <img src="./img/ID.jpeg" alt="Ảnh chân dung Nguyễn Nhựt Linh"
+                                                data-i18n-alt="aria.avatarAlt" class="avatar-img" />
+                                          <div class="avatar-caption">
+                                                <span class="code-tag" data-i18n="hero.codeTag">Nguyễn Nhựt Linh -
+                                                      Xiaolin</span>
+                                                <p><strong data-i18n="hero.location">...</strong></p>
+                                          </div>
+                                    </div>
+                              </div>
+                        </div>
+                  </section>
+
+                  <!-- ===================== ABOUT SECTION ===================== -->
+                  <section id="about" class="section section-alt">
+                        <div class="container">
+                              <div class="section-header">
+                                    <h2 class="section-title" data-i18n="about.title">Về bản thân tôi</h2>
+                              </div>
+
+                              <div class="about-grid">
+                                    <div class="card about-bio">
+                                          <h3 data-i18n="about.bioHeading">Đôi nét về tôi</h3>
+                                          <p data-i18n="about.bioP1">...</p>
+                                          <p data-i18n="about.bioP2">...</p>
+                                          <div class="about-tags">
+                                                <span class="tag tag-pink" data-i18n="about.tagHobby">Sở
+                                                      thích:...</span>
+                                                <span class="tag tag-red" data-i18n="about.tagGoal">Mục tiêu:...</span>
+                                                <span class="tag tag-purple" data-i18n="about.tagStyle">Phong
+                                                      cách:...</span>
+                                          </div>
+                                    </div>
+
+                                    <div class="card about-info">
+                                          <h3 data-i18n="about.infoHeading">Thông tin cơ bản</h3>
+                                          <ul class="info-list">
+                                                <li>
+                                                      <span class="info-label" data-i18n="about.labelFullName">Họ
+                                                            và tên</span>
+                                                      <span class="info-value"
+                                                            data-i18n="about.valueFullName">...</span>
+                                                </li>
+                                                <li>
+                                                      <span class="info-label" data-i18n="about.labelDob">Ngày
+                                                            sinh</span>
+                                                      <span class="info-value" data-i18n="about.valueDob">...</span>
+                                                </li>
+                                                <li>
+                                                      <span class="info-label" data-i18n="about.labelAddress">Địa
+                                                            chỉ</span>
+                                                      <span class="info-value" data-i18n="about.valueAddress">...</span>
+                                                </li>
+                                                <li>
+                                                      <span class="info-label" data-i18n="about.labelEmail">Email</span>
+                                                      <span class="info-value" data-i18n="about.valueEmail">...</span>
+                                                </li>
+                                                <li>
+                                                      <span class="info-label" data-i18n="about.labelPhone">Số điện
+                                                            thoại</span>
+                                                      <span class="info-value" data-i18n="about.valuePhone">...</span>
+                                                </li>
+                                                <li>
+                                                      <span class="info-label" data-i18n="about.labelOccupation">Công
+                                                            việc hiện tại</span>
+                                                      <span class="info-value"
+                                                            data-i18n-html="about.valueOccupationHtml">...</span>
+                                                </li>
+                                          </ul>
+                                    </div>
+                              </div>
+                        </div>
+                  </section>
+
+                  <!-- ===================== SKILLS SECTION ===================== -->
+                  <section id="skills" class="section">
+                        <div class="container">
+                              <div class="section-header">
+                                    <h2 class="section-title" data-i18n="skills.title">Công nghệ &amp; Chuyên môn</h2>
+                              </div>
+
+                              <div class="skills-grid">
+                                    <article class="card skill-card skill-sky">
+                                          <h3 class="skill-category" data-i18n="skills.frontendTitle">Phát triển
+                                                Frontend</h3>
+                                          <p class="skill-desc" data-i18n="skills.frontendDesc">...</p>
+                                          <div class="skill-list">
+                                                <span class="skill-pill pill-sky">HTML5</span>
+                                                <span class="skill-pill pill-sky">CSS3</span>
+                                                <span class="skill-pill pill-sky">JavaScript</span>
+                                                <span class="skill-pill pill-sky">Bootstrap</span>
+                                                <span class="skill-pill pill-sky">Tailwind CSS</span>
+                                                <span class="skill-pill pill-sky">React</span>
+                                                <span class="skill-pill pill-sky">Vue.js</span>
+                                                <span class="skill-pill pill-sky">TypeScript</span>
+                                                <span class="skill-pill pill-sky">Angular</span>
+                                                <span class="skill-pill pill-sky">jQuery</span>
+                                          </div>
+                                    </article>
+
+                                    <article class="card skill-card skill-purple">
+                                          <h3 class="skill-category" data-i18n="skills.backendTitle">Backend &amp; Cơ sở
+                                                dữ liệu</h3>
+                                          <p class="skill-desc" data-i18n="skills.backendDesc">...</p>
+                                          <div class="skill-list">
+                                                <span class="skill-pill pill-purple">PHP</span>
+                                                <span class="skill-pill pill-purple">Python</span>
+                                                <span class="skill-pill pill-purple">Java</span>
+                                                <span class="skill-pill pill-purple">C#</span>
+                                                <span class="skill-pill pill-purple">Node.js</span>
+                                                <span class="skill-pill pill-purple">Express.js</span>
+                                                <span class="skill-pill pill-purple">Django</span>
+                                                <span class="skill-pill pill-purple">Laravel</span>
+                                                <span class="skill-pill pill-purple">ASP.NET</span>
+                                                <span class="skill-pill pill-purple">SQL</span>
+                                          </div>
+                                    </article>
+
+                                    <article class="card skill-card skill-green">
+                                          <h3 class="skill-category" data-i18n="skills.toolsTitle">Công cụ &amp; Kỹ năng
+                                                mềm</h3>
+                                          <p class="skill-desc" data-i18n="skills.toolsDesc">...</p>
+                                          <div class="skill-list">
+                                                <span class="skill-pill pill-green">Visual Studio Code</span>
+                                                <span class="skill-pill pill-green">Git &amp; GitHub</span>
+                                                <span class="skill-pill pill-green">Figma</span>
+                                                <span class="skill-pill pill-green">XAMPP</span>
+                                                <span class="skill-pill pill-green">phpMyAdmin</span>
+                                                <span class="skill-pill pill-green">Adobe Creative Cloud</span>
+                                                <span class="skill-pill pill-green">Microsoft Office</span>
+                                                <span class="skill-pill pill-green" data-i18n="skills.softComm">Giao
+                                                      tiếp hiệu quả</span>
+                                                <span class="skill-pill pill-green" data-i18n="skills.softTime">Quản lý
+                                                      thời gian</span>
+                                                <span class="skill-pill pill-green" data-i18n="skills.softResearch">Tự
+                                                      học &amp; Nghiên cứu</span>
+                                                <span class="skill-pill pill-green" data-i18n="skills.softAdapt">Thích
+                                                      nghi công nghệ mới</span>
+                                          </div>
+                                    </article>
+                              </div>
+                        </div>
+                  </section>
+
+                  <!-- ===================== PROJECTS SECTION ===================== -->
+                  <section id="projects" class="section section-alt">
+                        <div class="container">
+                              <div class="section-header">
+                                    <h2 class="section-title" data-i18n="projects.title">Dự án tiêu biểu</h2>
+                              </div>
+
+                              <div class="projects-grid">
+                                    <!-- Dự án 1 -->
+                                    <article class="card project-card">
+                                          <div class="project-thumb thumb-pink-purple" aria-label="Ảnh minh họa dự án 1"
+                                                data-i18n-aria="aria.projectThumb1">
+                                                <span data-i18n="projects.thumb1">Ảnh dự án 01</span>
+                                          </div>
+                                          <div class="project-body">
+                                                <h3 class="project-title" data-i18n="projects.title1">Dự án 1: ...</h3>
+                                                <p class="project-desc" data-i18n="projects.desc1">...</p>
+                                                <div class="project-tech">
+                                                      <span class="tech-badge badge-pink">...</span>
+                                                      <span class="tech-badge badge-purple">...</span>
+                                                      <span class="tech-badge badge-sky">...</span>
+                                                </div>
+                                                <div class="project-links">
+                                                      <a href="#" class="text-link"
+                                                            data-i18n-html="projects.demoHtml">Xem Demo &rarr;</a>
+                                                      <a href="#" class="text-link"
+                                                            data-i18n-html="projects.sourceHtml">Mã nguồn &rarr;</a>
+                                                </div>
+                                          </div>
+                                    </article>
+
+                                    <!-- Dự án 2 -->
+                                    <article class="card project-card">
+                                          <div class="project-thumb thumb-sky-green" aria-label="Ảnh minh họa dự án 2"
+                                                data-i18n-aria="aria.projectThumb2">
+                                                <span data-i18n="projects.thumb2">Ảnh dự án 02</span>
+                                          </div>
+                                          <div class="project-body">
+                                                <h3 class="project-title" data-i18n="projects.title2">Dự án 2: ...</h3>
+                                                <p class="project-desc" data-i18n="projects.desc2">...</p>
+                                                <div class="project-tech">
+                                                      <span class="tech-badge badge-sky">...</span>
+                                                      <span class="tech-badge badge-green">...</span>
+                                                      <span class="tech-badge badge-purple">...</span>
+                                                </div>
+                                                <div class="project-links">
+                                                      <a href="#" class="text-link"
+                                                            data-i18n-html="projects.demoHtml">Xem Demo &rarr;</a>
+                                                      <a href="#" class="text-link"
+                                                            data-i18n-html="projects.sourceHtml">Mã nguồn &rarr;</a>
+                                                </div>
+                                          </div>
+                                    </article>
+
+                                    <!-- Dự án 3 -->
+                                    <article class="card project-card">
+                                          <div class="project-thumb thumb-red-pink" aria-label="Ảnh minh họa dự án 3"
+                                                data-i18n-aria="aria.projectThumb3">
+                                                <span data-i18n="projects.thumb3">Ảnh dự án 03</span>
+                                          </div>
+                                          <div class="project-body">
+                                                <h3 class="project-title" data-i18n="projects.title3">Dự án 3: ...</h3>
+                                                <p class="project-desc" data-i18n="projects.desc3">...</p>
+                                                <div class="project-tech">
+                                                      <span class="tech-badge badge-red">...</span>
+                                                      <span class="tech-badge badge-pink">...</span>
+                                                      <span class="tech-badge badge-green">...</span>
+                                                </div>
+                                                <div class="project-links">
+                                                      <a href="#" class="text-link"
+                                                            data-i18n-html="projects.demoHtml">Xem Demo &rarr;</a>
+                                                      <a href="#" class="text-link"
+                                                            data-i18n-html="projects.sourceHtml">Mã nguồn &rarr;</a>
+                                                </div>
+                                          </div>
+                                    </article>
+                              </div>
+                        </div>
+                  </section>
+
+                  <!-- ===================== EXPERIENCE & EDUCATION SECTION ===================== -->
+                  <section id="experience" class="section">
+                        <div class="container">
+                              <div class="section-header">
+                                    <h2 class="section-title" data-i18n="experience.title">Học vấn &amp; Kinh nghiệm
+                                    </h2>
+                              </div>
+
+                              <!-- Danh sách mốc học vấn & kinh nghiệm được render tự động từ experience.items trong i18n.js -->
+                              <div class="timeline" id="experience-timeline"></div>
+                        </div>
+                  </section>
+
+                  <!-- ===================== CONTACT SECTION ===================== -->
+                  <section id="contact" class="section section-alt">
+                        <div class="container">
+                              <div class="section-header">
+                                    <h2 class="section-title" data-i18n="contact.title">Kết nối với tôi</h2>
+                              </div>
+
+                              <div class="contact-grid">
+                                    <div class="card contact-info">
+                                          <h3 data-i18n="contact.infoHeading">Thông tin liên hệ</h3>
+                                          <p class="contact-intro" data-i18n="contact.intro">Tôi luôn sẵn sàng trao đổi
+                                                về các dự án mới, cơ hội hợp tác hoặc vị trí công việc phù hợp. Hãy kết
+                                                nối với tôi qua các kênh bên dưới.</p>
+
+                                          <ul class="contact-list">
+                                                <li>
+                                                      <span class="contact-label"
+                                                            data-i18n="contact.labelEmail">Email</span>
+                                                      <span class="contact-value">nhutlinhtechnoblade@gmail.com</span>
+                                                </li>
+                                                <li>
+                                                      <span class="contact-label" data-i18n="contact.labelPhone">Điện
+                                                            thoại</span>
+                                                      <span class="contact-value" data-i18n="about.valuePhone">0963 758
+                                                            710</span>
+                                                </li>
+                                                <li>
+                                                      <span class="contact-label" data-i18n="contact.labelAddress">Địa
+                                                            chỉ</span>
+                                                      <span class="contact-value" data-i18n="about.valueAddress">Thành
+                                                            phố Cần Thơ, Việt Nam</span>
+                                                </li>
+                                          </ul>
+
+                                          <div class="social-links">
+                                                <a href="https://github.com/LinhXiaolin"
+                                                      class="social-pill social-purple" target="_blank"
+                                                      rel="noopener noreferrer" aria-label="GitHub">
+                                                      GitHub: LinhXiaolin
+                                                </a>
+                                                <a href="https://zalo.me/0932858015" class="social-pill social-sky"
+                                                      target="_blank" rel="noopener noreferrer" aria-label="Zalo">
+                                                      Zalo: Nguyễn Nhựt Linh
+                                                </a>
+                                                <a href="https://www.facebook.com/linhdeptraivippro"
+                                                      class="social-pill social-pink" target="_blank"
+                                                      rel="noopener noreferrer" aria-label="Facebook">
+                                                      Facebook: Nhựt Linh
+                                                </a>
+                                                <a href="mailto:nhutlinhtechnoblade@gmail.com"
+                                                      class="social-pill social-red" aria-label="Email">Email:
+                                                      nhutlinhtechnoblade@gmail.com</a>
+                                          </div>
+                                    </div>
+
+                                    <form class="card contact-form" action="#" method="post">
+                                          <h3 data-i18n="contact.formHeading">Gửi tin nhắn</h3>
+                                          <div class="form-group">
+                                                <label for="name" data-i18n="contact.formNameLabel">Họ và tên</label>
+                                                <input type="text" id="name" name="name"
+                                                      placeholder="Nhập họ và tên của bạn..."
+                                                      data-i18n-placeholder="contact.formNamePlaceholder" required />
+                                          </div>
+
+                                          <div class="form-group">
+                                                <label for="email" data-i18n="contact.formEmailLabel">Email</label>
+                                                <input type="email" id="email" name="email"
+                                                      placeholder="Nhập địa chỉ email của bạn..."
+                                                      data-i18n-placeholder="contact.formEmailPlaceholder" required />
+                                          </div>
+
+                                          <div class="form-group">
+                                                <label for="message" data-i18n="contact.formMessageLabel">Nội
+                                                      dung</label>
+                                                <textarea id="message" name="message" rows="4"
+                                                      placeholder="Nhập lời nhắn của bạn..."
+                                                      data-i18n-placeholder="contact.formMessagePlaceholder"
+                                                      required></textarea>
+                                          </div>
+
+                                          <button type="submit" class="btn btn-primary btn-full"
+                                                data-i18n="contact.formSubmit">Gửi tin nhắn</button>
+                                    </form>
+                              </div>
+                        </div>
+                  </section>
+            </main>
+
+            <!-- ===================== FOOTER ===================== -->
+            <footer class="site-footer">
+                  <div class="container footer-wrapper">
+                        <p data-i18n-html="footer.creditHtml">&copy; 2027 <strong>DevFolio Lite</strong> &mdash; Thực
+                              hiện bởi <span>Nguyễn Nhựt Linh</span></p>
+                        <a href="#top" class="back-to-top" data-i18n-html="footer.backToTopHtml">Lên đầu trang
+                              &uarr;</a>
+                  </div>
+            </footer>
+      </div>
+</body>
+
+</html>
