@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HexFlip — Công cụ Đổi màu &amp; Mã HEX</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Nền bong bóng pastel mặc định -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-pink"></span>
+    <span class="blob blob-purple"></span>
+    <span class="blob blob-sky"></span>
+    <span class="blob blob-green"></span>
+    <span class="blob blob-red"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Thanh tiêu đề -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <span class="dot dot-pink"></span>
+          <span class="dot dot-purple"></span>
+          <span class="dot dot-sky"></span>
+          <span class="dot dot-green"></span>
+          <span class="dot dot-red"></span>
+        </div>
+        <div>
+          <h1 class="app-title">HexFlip</h1>
+          <p class="app-subtitle" data-i18n="header.subtitle">Công cụ đổi màu nền &amp; sao chép mã HEX nhanh chóng</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Bộ chuyển đổi ngôn ngữ VI / EN -->
+        <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ hiển thị" data-i18n-aria="aria.langSwitch">
+          <button type="button" class="lang-btn is-active" data-lang-btn="vi" aria-pressed="true" lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Chuyển đổi chế độ Sáng và Tối"
+          data-i18n-aria="aria.themeToggle" title="Chuyển đổi chế độ Sáng / Tối" data-i18n-title="aria.themeTitle">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+          <span id="themeLabel" class="theme-label">Sáng</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Thẻ công cụ chính -->
+    <main class="main-card" aria-label="Công cụ đổi màu nền và sao chép mã HEX" data-i18n-aria="aria.mainCard">
+      <div class="card-top">
+        <span class="pill pill-pink" data-i18n="card.badge">Bộ tạo màu</span>
+        <div class="mode-switch" role="group" aria-label="Chế độ tạo màu ngẫu nhiên" data-i18n-aria="aria.modeSwitch">
+          <button type="button" class="mode-btn is-active" data-mode="pastel" data-i18n="mode.pastel">Pastel</button>
+          <button type="button" class="mode-btn" data-mode="all" data-i18n="mode.all">Mọi màu</button>
+        </div>
+      </div>
+
+      <!-- Khung xem trước màu hiện tại -->
+      <section id="colorPreview" class="color-preview" aria-live="polite">
+        <div class="preview-top">
+          <span id="contrastBadge" class="preview-tag">Chữ tối dễ đọc</span>
+          <label class="picker-pill" title="Chọn màu tùy ý" data-i18n-title="aria.pickerTitle">
+            <input type="color" id="colorPicker" value="#E6D6FF" aria-label="Chọn màu từ bảng màu"
+              data-i18n-aria="aria.colorPicker" />
+            <span data-i18n="preview.pickColor">Chọn màu</span>
+          </label>
+        </div>
+
+        <div class="hex-display-wrap">
+          <span id="hexCode" class="hex-code">#E6D6FF</span>
+          <div class="hex-input-row">
+            <input type="text" id="hexInput" class="hex-input" value="#E6D6FF" maxlength="7" spellcheck="false"
+              autocomplete="off" aria-label="Nhập mã màu HEX" data-i18n-aria="aria.hexInput" placeholder="#FFFFFF" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Nút thao tác chính -->
+      <section class="actions-grid" aria-label="Thao tác màu" data-i18n-aria="aria.actions">
+        <button type="button" id="flipBtn" class="btn btn-flip">
+          <span class="btn-icon" aria-hidden="true">✦</span>
+          <span data-i18n="actions.flip">Đổi màu ngẫu nhiên</span>
+        </button>
+
+        <button type="button" id="copyBtn" class="btn btn-copy">
+          <span class="btn-icon" aria-hidden="true">⧉</span>
+          <span id="copyBtnText" data-i18n="actions.copyHex">Sao chép HEX</span>
+        </button>
+
+        <button type="button" id="resetBgBtn" class="btn btn-reset" title="Khôi phục nền pastel mặc định"
+          data-i18n-title="aria.resetBgTitle">
+          <span class="btn-icon" aria-hidden="true">↺</span>
+          <span data-i18n="actions.resetBg">Nền mặc định</span>
+        </button>
+      </section>
+
+      <!-- Thông số màu (HEX / RGB / HSL) -->
+      <section class="formats-grid" aria-label="Mã màu chi tiết" data-i18n-aria="aria.formats">
+        <button type="button" class="format-box format-sky" data-copy-target="rgbValue" title="Bấm để sao chép RGB"
+          data-i18n-title="aria.copyRgbTitle">
+          <span class="format-label">RGB</span>
+          <strong id="rgbValue" class="format-value">rgb(230, 214, 255)</strong>
+        </button>
+
+        <button type="button" class="format-box format-green" data-copy-target="hslValue" title="Bấm để sao chép HSL"
+          data-i18n-title="aria.copyHslTitle">
+          <span class="format-label">HSL</span>
+          <strong id="hslValue" class="format-value">hsl(263, 100%, 92%)</strong>
+        </button>
+      </section>
+
+      <!-- Bảng 6 màu pastel gợi ý -->
+      <section class="section-block" aria-label="Bảng màu pastel nhanh" data-i18n-aria="aria.presets">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="presets.title">Bảng màu Pastel nhanh</h2>
+          <span class="section-hint" data-i18n="presets.hint">Bấm để áp dụng</span>
+        </div>
+        <div class="preset-grid" id="presetGrid">
+          <button type="button" class="preset-chip" data-hex="#FFFFFF">
+            <span class="swatch" style="background: #FFFFFF"></span>
+            <span data-i18n="presets.white">Trắng</span>
+          </button>
+          <button type="button" class="preset-chip" data-hex="#FFD6E8">
+            <span class="swatch" style="background: #FFD6E8"></span>
+            <span data-i18n="presets.pink">Hồng</span>
+          </button>
+          <button type="button" class="preset-chip" data-hex="#E6D6FF">
+            <span class="swatch" style="background: #E6D6FF"></span>
+            <span data-i18n="presets.purple">Tím</span>
+          </button>
+          <button type="button" class="preset-chip" data-hex="#CFEFFF">
+            <span class="swatch" style="background: #CFEFFF"></span>
+            <span data-i18n="presets.sky">Xanh trời</span>
+          </button>
+          <button type="button" class="preset-chip" data-hex="#D4F7DC">
+            <span class="swatch" style="background: #D4F7DC"></span>
+            <span data-i18n="presets.green">Xanh lá</span>
+          </button>
+          <button type="button" class="preset-chip" data-hex="#FFD6D6">
+            <span class="swatch" style="background: #FFD6D6"></span>
+            <span data-i18n="presets.red">Đỏ</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Lịch sử màu gần đây -->
+      <section class="section-block" aria-label="Lịch sử màu" data-i18n-aria="aria.history">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="history.title">Màu gần đây</h2>
+          <button type="button" id="clearHistoryBtn" class="text-btn" data-i18n="history.clear">Xóa lịch sử</button>
+        </div>
+        <div id="historyList" class="history-list" aria-live="polite"></div>
+      </section>
+
+      <!-- Gợi ý phím tắt -->
+      <p class="shortcuts-hint" data-i18n-html="shortcuts.hintHtml">
+        Phím tắt: <kbd>Space</kbd> đổi màu · <kbd>C</kbd> sao chép HEX
+      </p>
+    </main>
+
+    <!-- Thông tin cơ bản -->
+    <footer class="app-footer">
+      <div class="footer-info">
+        <div class="footer-row">
+          <span class="footer-label" data-i18n="footer.authorLabel">Tác giả</span>
+          <span class="footer-value" data-i18n="footer.authorValue">Nguyễn Nhựt Linh</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-label" data-i18n="footer.descLabel">Mô tả</span>
+          <span class="footer-value" data-i18n="footer.descValue">Công cụ tạo màu ngẫu nhiên và sao chép mã
+            HEX/RGB/HSL</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-label" data-i18n="footer.noteLabel">Ghi chú</span>
+          <span class="footer-value" data-i18n="footer.noteValue">Ý tưởng từ một bài tập lập trình</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Thông báo sao chép -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
