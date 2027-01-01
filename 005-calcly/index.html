@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calcly — Máy tính bỏ túi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Nền bong bóng màu pastel -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-pink"></span>
+    <span class="blob blob-purple"></span>
+    <span class="blob blob-sky"></span>
+    <span class="blob blob-green"></span>
+    <span class="blob blob-red"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Thanh tiêu đề -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <span class="dot dot-pink"></span>
+          <span class="dot dot-purple"></span>
+          <span class="dot dot-sky"></span>
+          <span class="dot dot-green"></span>
+          <span class="dot dot-red"></span>
+        </div>
+        <div>
+          <h1 class="app-title">Calcly</h1>
+          <p class="app-subtitle" data-i18n="header.subtitle">Máy tính bỏ túi thông minh &amp; gọn nhẹ</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Bộ chuyển đổi ngôn ngữ VI / EN -->
+        <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ hiển thị" data-i18n-aria="aria.langSwitch">
+          <button type="button" class="lang-btn is-active" data-lang-btn="vi" aria-pressed="true" lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Chuyển đổi chế độ Sáng và Tối"
+          data-i18n-aria="aria.themeToggle" title="Chuyển đổi chế độ Sáng / Tối" data-i18n-title="aria.themeTitle">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+          <span id="themeLabel" class="theme-label">Sáng</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Máy tính chính -->
+    <main class="calc-card" aria-label="Máy tính bỏ túi cơ bản" data-i18n-aria="aria.calcCard">
+      <div class="card-top">
+        <span class="pill pill-pink" data-i18n="card.badge">Máy tính cơ bản</span>
+        <button type="button" id="historyToggle" class="pill pill-sky history-toggle" aria-expanded="false">
+          <span data-i18n="history.toggleLabel">Lịch sử</span> (<span id="historyCount">0</span>)
+        </button>
+      </div>
+
+      <!-- Màn hình hiển thị -->
+      <section class="display-screen" aria-live="polite" aria-atomic="true">
+        <div id="expressionText" class="expression-text">&nbsp;</div>
+        <div id="resultText" class="result-text">0</div>
+      </section>
+
+      <!-- Bảng lịch sử thu gọn -->
+      <section id="historyPanel" class="history-panel" hidden aria-label="Lịch sử tính toán"
+        data-i18n-aria="aria.historyPanel">
+        <div class="history-head">
+          <span class="history-title" data-i18n="history.title">Phép tính gần đây</span>
+          <button type="button" id="clearHistoryBtn" class="text-btn" data-i18n="history.clear">Xóa</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <!-- Bàn phím máy tính -->
+      <section class="keypad" aria-label="Bàn phím số và phép tính" data-i18n-aria="aria.keypad">
+        <button type="button" class="key key-clear" data-action="clear" aria-label="Xóa tất cả"
+          data-i18n-aria="aria.clear">AC</button>
+        <button type="button" class="key key-backspace" data-action="backspace" aria-label="Xóa một ký tự"
+          data-i18n-aria="aria.backspace">⌫</button>
+        <button type="button" class="key key-util" data-action="percent" aria-label="Phần trăm"
+          data-i18n-aria="aria.percent">%</button>
+        <button type="button" class="key key-op" data-op="/" aria-label="Chia" data-i18n-aria="aria.divide">÷</button>
+
+        <button type="button" class="key key-num" data-digit="7">7</button>
+        <button type="button" class="key key-num" data-digit="8">8</button>
+        <button type="button" class="key key-num" data-digit="9">9</button>
+        <button type="button" class="key key-op" data-op="*" aria-label="Nhân" data-i18n-aria="aria.multiply">×</button>
+
+        <button type="button" class="key key-num" data-digit="4">4</button>
+        <button type="button" class="key key-num" data-digit="5">5</button>
+        <button type="button" class="key key-num" data-digit="6">6</button>
+        <button type="button" class="key key-op" data-op="-" aria-label="Trừ" data-i18n-aria="aria.subtract">−</button>
+
+        <button type="button" class="key key-num" data-digit="1">1</button>
+        <button type="button" class="key key-num" data-digit="2">2</button>
+        <button type="button" class="key key-num" data-digit="3">3</button>
+        <button type="button" class="key key-op" data-op="+" aria-label="Cộng" data-i18n-aria="aria.add">+</button>
+
+        <button type="button" class="key key-util" data-action="toggle-sign" aria-label="Đổi dấu"
+          data-i18n-aria="aria.toggleSign">±</button>
+        <button type="button" class="key key-num" data-digit="0">0</button>
+        <button type="button" class="key key-num" data-action="decimal" aria-label="Dấu thập phân"
+          data-i18n-aria="aria.decimal">.</button>
+        <button type="button" class="key key-equals" data-action="equals" aria-label="Bằng"
+          data-i18n-aria="aria.equals">=</button>
+      </section>
+
+      <!-- Gợi ý phím tắt -->
+      <p class="shortcuts-hint" data-i18n-html="shortcuts.hintHtml">
+        Hỗ trợ bàn phím: <kbd>0–9</kbd> · <kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd> · <kbd>Enter</kbd> ·
+        <kbd>Esc</kbd>
+      </p>
+    </main>
+
+    <!-- Thông tin cơ bản -->
+    <footer class="app-footer">
+      <div class="footer-info">
+        <div class="footer-row">
+          <span class="footer-label" data-i18n="footer.authorLabel">Tác giả</span>
+          <span class="footer-value" data-i18n="footer.authorValue">Nguyễn Nhựt Linh</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-label" data-i18n="footer.descLabel">Mô tả</span>
+          <span class="footer-value" data-i18n="footer.descValue">Ứng dụng máy tính bỏ túi hỗ trợ lịch sử và bàn
+            phím</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-label" data-i18n="footer.noteLabel">Ghi chú</span>
+          <span class="footer-value" data-i18n="footer.noteValue">Ý tưởng từ một bài tập lập trình</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
