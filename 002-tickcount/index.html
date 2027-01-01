@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counter App — Ứng dụng đếm số</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Nền bong bóng màu pastel -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-pink"></span>
+    <span class="blob blob-purple"></span>
+    <span class="blob blob-sky"></span>
+    <span class="blob blob-green"></span>
+    <span class="blob blob-red"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Thanh tiêu đề -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <span class="dot dot-pink"></span>
+          <span class="dot dot-purple"></span>
+          <span class="dot dot-sky"></span>
+          <span class="dot dot-green"></span>
+          <span class="dot dot-red"></span>
+        </div>
+        <div>
+          <h1 class="app-title">Counter App</h1>
+          <p class="app-subtitle" data-i18n="header.subtitle">Đây là một ứng dụng đếm đơn giản</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Bộ chuyển đổi ngôn ngữ VI / EN -->
+        <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ hiển thị" data-i18n-aria="aria.langSwitch">
+          <button type="button" class="lang-btn is-active" data-lang-btn="vi" aria-pressed="true" lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Chuyển đổi chế độ Sáng và Tối"
+          data-i18n-aria="aria.themeToggle" title="Chuyển đổi chế độ Sáng / Tối" data-i18n-title="aria.themeTitle">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+          <span id="themeLabel" class="theme-label">Sáng</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Khu vực bộ đếm chính -->
+    <main class="counter-card" aria-label="Bộ đếm số" data-i18n-aria="aria.counterCard">
+      <div class="card-top">
+        <span class="info-pill" data-i18n="card.badge">TickCount</span>
+        <span id="statusBadge" class="status-badge is-zero" aria-live="polite">Bằng 0</span>
+      </div>
+
+      <section class="display-panel" aria-live="polite" aria-atomic="true">
+        <p class="display-caption" data-i18n="card.caption">Giá trị hiện tại</p>
+        <div id="counterValue" class="counter-value is-zero">0</div>
+      </section>
+
+      <!-- Nút điều khiển chính -->
+      <section class="controls" aria-label="Điều khiển bộ đếm" data-i18n-aria="aria.controls">
+        <button type="button" id="decreaseBtn" class="btn btn-decrease" aria-label="Giảm giá trị"
+          data-i18n-aria="aria.decrease">
+          <span class="btn-symbol" aria-hidden="true">−</span>
+          <span class="btn-text" data-i18n="controls.decrease">Giảm</span>
+        </button>
+
+        <button type="button" id="resetBtn" class="btn btn-reset" aria-label="Đặt lại về 0" data-i18n-aria="aria.reset">
+          <span class="btn-symbol" aria-hidden="true">↺</span>
+          <span class="btn-text" data-i18n="controls.reset">Đặt lại</span>
+        </button>
+
+        <button type="button" id="increaseBtn" class="btn btn-increase" aria-label="Tăng giá trị"
+          data-i18n-aria="aria.increase">
+          <span class="btn-symbol" aria-hidden="true">+</span>
+          <span class="btn-text" data-i18n="controls.increase">Tăng</span>
+        </button>
+      </section>
+
+      <!-- Chọn bước nhảy -->
+      <section class="step-section" aria-label="Chọn bước nhảy" data-i18n-aria="aria.stepSection">
+        <div class="step-header">
+          <label for="customStep" class="step-title" data-i18n="step.title">Bước nhảy</label>
+          <span id="stepHint" class="step-current">+1 / −1</span>
+        </div>
+
+        <div class="step-controls">
+          <div class="step-presets" role="group" aria-label="Bước nhảy nhanh" data-i18n-aria="aria.stepPresets">
+            <button type="button" class="step-chip is-active" data-step="1">1</button>
+            <button type="button" class="step-chip" data-step="5">5</button>
+            <button type="button" class="step-chip" data-step="10">10</button>
+          </div>
+
+          <div class="step-input-wrap">
+            <input type="number" id="customStep" class="step-input" min="1" max="9999" step="1" value="1"
+              inputmode="numeric" aria-label="Nhập bước nhảy tùy chỉnh" data-i18n-aria="aria.stepInput" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Thống kê nhanh -->
+      <section class="stats-grid" aria-label="Thống kê" data-i18n-aria="aria.stats">
+        <div class="stat-box stat-sky">
+          <span class="stat-label" data-i18n="stats.clicks">Lần bấm</span>
+          <strong id="statClicks" class="stat-value">0</strong>
+        </div>
+        <div class="stat-box stat-red">
+          <span class="stat-label" data-i18n="stats.min">Thấp nhất</span>
+          <strong id="statMin" class="stat-value">0</strong>
+        </div>
+        <div class="stat-box stat-green">
+          <span class="stat-label" data-i18n="stats.max">Cao nhất</span>
+          <strong id="statMax" class="stat-value">0</strong>
+        </div>
+      </section>
+
+      <!-- Gợi ý phím tắt -->
+      <p class="shortcuts-hint" data-i18n-html="shortcuts.hintHtml">
+        Phím tắt: <kbd>↑</kbd> / <kbd>+</kbd> tăng · <kbd>↓</kbd> / <kbd>-</kbd> giảm · <kbd>R</kbd> đặt lại
+      </p>
+    </main>
+
+    <!-- Thông tin chân trang (mỗi mục 1 dòng rõ ràng) -->
+    <footer class="app-footer">
+      <div class="footer-info">
+        <div class="footer-row">
+          <span class="footer-label" data-i18n="footer.authorLabel">Tác giả</span>
+          <span class="footer-value" data-i18n="footer.authorValue">Nguyễn Nhựt Linh</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-label" data-i18n="footer.descLabel">Mô tả</span>
+          <span class="footer-value" data-i18n="footer.descValue">Đây là một ứng dụng đếm đơn giản</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-label" data-i18n="footer.noteLabel">Ghi chú</span>
+          <span class="footer-value" data-i18n="footer.noteValue">Ý tưởng từ một bài tập lập trình</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
