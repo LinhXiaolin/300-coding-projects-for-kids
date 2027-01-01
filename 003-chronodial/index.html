@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChronoDial — Đồng hồ Thời gian thực</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Nền bong bóng màu pastel -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-pink"></span>
+    <span class="blob blob-purple"></span>
+    <span class="blob blob-sky"></span>
+    <span class="blob blob-green"></span>
+    <span class="blob blob-red"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Thanh tiêu đề -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <span class="dot dot-pink"></span>
+          <span class="dot dot-purple"></span>
+          <span class="dot dot-sky"></span>
+          <span class="dot dot-green"></span>
+          <span class="dot dot-red"></span>
+        </div>
+        <div>
+          <h1 class="app-title">ChronoDial</h1>
+          <p class="app-subtitle" data-i18n="header.subtitle">Đồng hồ kim &amp; đồng hồ số thời gian thực</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Bộ chuyển đổi ngôn ngữ VI / EN -->
+        <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ hiển thị" data-i18n-aria="aria.langSwitch">
+          <button type="button" class="lang-btn is-active" data-lang-btn="vi" aria-pressed="true" lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Chuyển đổi chế độ Sáng và Tối"
+          data-i18n-aria="aria.themeToggle" title="Chuyển đổi chế độ Sáng / Tối" data-i18n-title="aria.themeTitle">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+          <span id="themeLabel" class="theme-label">Sáng</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="clock-grid" aria-label="Đồng hồ số và Analog thời gian thực" data-i18n-aria="aria.clockGrid">
+      <!-- Thẻ Đồng hồ Analog -->
+      <section class="card analog-card" aria-label="Đồng hồ kim" data-i18n-aria="aria.analogCard">
+        <div class="card-head">
+          <span class="pill pill-pink" data-i18n="analog.badge">Đồng hồ kim</span>
+          <span class="live-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-i18n="analog.live">Thời gian thực</span>
+          </span>
+        </div>
+
+        <div class="analog-stage">
+          <svg class="analog-clock" viewBox="0 0 240 240" role="img" aria-label="Mặt đồng hồ kim thời gian thực"
+            data-i18n-aria="aria.analogSvg">
+            <defs>
+              <linearGradient id="dialRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--ring-stop-1)" />
+                <stop offset="33%" stop-color="var(--ring-stop-2)" />
+                <stop offset="66%" stop-color="var(--ring-stop-3)" />
+                <stop offset="100%" stop-color="var(--ring-stop-4)" />
+              </linearGradient>
+            </defs>
+
+            <!-- Vành ngoài pastel -->
+            <circle cx="120" cy="120" r="112" class="dial-outer" stroke="url(#dialRing)" stroke-width="6" />
+            <!-- Mặt đồng hồ -->
+            <circle cx="120" cy="120" r="106" class="dial-face" />
+
+            <!-- Vạch chia phút / giờ (tạo bằng JS) -->
+            <g id="dialTicks"></g>
+
+            <!-- Số 1 - 12 (tạo bằng JS) -->
+            <g id="dialNumbers"></g>
+
+            <!-- Các kim đồng hồ -->
+            <g id="hourHand" class="hand hand-hour">
+              <line x1="120" y1="126" x2="120" y2="66" />
+            </g>
+            <g id="minuteHand" class="hand hand-minute">
+              <line x1="120" y1="130" x2="120" y2="44" />
+            </g>
+            <g id="secondHand" class="hand hand-second">
+              <line x1="120" y1="140" x2="120" y2="34" />
+              <circle cx="120" cy="140" r="3" class="hand-second-tail" />
+            </g>
+
+            <!-- Tâm đồng hồ -->
+            <circle cx="120" cy="120" r="7" class="dial-center-outer" />
+            <circle cx="120" cy="120" r="3.2" class="dial-center-inner" />
+          </svg>
+        </div>
+
+        <div class="hand-legend" aria-hidden="true">
+          <span class="legend-item"><i class="legend-swatch swatch-purple"></i><span
+              data-i18n="analog.hour">Giờ</span></span>
+          <span class="legend-item"><i class="legend-swatch swatch-sky"></i><span
+              data-i18n="analog.minute">Phút</span></span>
+          <span class="legend-item"><i class="legend-swatch swatch-red"></i><span
+              data-i18n="analog.second">Giây</span></span>
+        </div>
+      </section>
+
+      <!-- Thẻ Đồng hồ Số & Thông tin -->
+      <section class="card digital-card" aria-label="Đồng hồ số" data-i18n-aria="aria.digitalCard">
+        <div class="card-head">
+          <span class="pill pill-purple" data-i18n="digital.badge">Đồng hồ số</span>
+          <span id="dayPeriodBadge" class="pill pill-green">Buổi sáng</span>
+        </div>
+
+        <div class="digital-panel" aria-live="off">
+          <p class="digital-caption" data-i18n="digital.caption">Giờ hiện tại</p>
+          <div class="digital-time-row">
+            <time id="digitalTime" class="digital-time">00:00:00</time>
+            <span id="meridiemBadge" class="meridiem-badge" hidden>AM</span>
+          </div>
+          <p id="digitalDate" class="digital-date" data-i18n="digital.loadingDate">Đang tải ngày...</p>
+        </div>
+
+        <!-- Tùy chọn hiển thị -->
+        <div class="settings-bar" role="group" aria-label="Tùy chọn đồng hồ" data-i18n-aria="aria.settingsBar">
+          <div class="setting-group">
+            <span class="setting-label" data-i18n="settings.formatLabel">Định dạng</span>
+            <div class="segmented" role="group" aria-label="Định dạng 12 hoặc 24 giờ" data-i18n-aria="aria.formatGroup">
+              <button type="button" id="btn24h" class="seg-btn is-active" data-format="24">24H</button>
+              <button type="button" id="btn12h" class="seg-btn" data-format="12">12H</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <span class="setting-label" data-i18n="settings.sweepLabel">Kim giây</span>
+            <div class="segmented" role="group" aria-label="Chế độ kim giây" data-i18n-aria="aria.sweepGroup">
+              <button type="button" id="btnSmooth" class="seg-btn is-active" data-sweep="smooth"
+                data-i18n="settings.smooth">Mượt</button>
+              <button type="button" id="btnTick" class="seg-btn" data-sweep="tick" data-i18n="settings.tick">Từng
+                giây</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thông tin phụ theo thời gian thực -->
+        <div class="meta-grid" aria-label="Thông tin thời gian" data-i18n-aria="aria.metaGrid">
+          <div class="meta-box meta-sky">
+            <span class="meta-label" data-i18n="meta.timezone">Múi giờ</span>
+            <strong id="metaTimezone" class="meta-value">UTC+7</strong>
+          </div>
+          <div class="meta-box meta-green">
+            <span class="meta-label" data-i18n="meta.week">Tuần thứ</span>
+            <strong id="metaWeek" class="meta-value">--</strong>
+          </div>
+          <div class="meta-box meta-red">
+            <span class="meta-label" data-i18n="meta.dayOfYear">Ngày trong năm</span>
+            <strong id="metaDayOfYear" class="meta-value">--</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Thông tin cơ bản -->
+    <footer class="app-footer">
+      <div class="footer-info">
+        <span><span data-i18n="footer.authorLabel">Tác giả</span>: <strong data-i18n="footer.authorValue">Nguyễn Nhựt
+            Linh</strong></span>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <span><span data-i18n="footer.descLabel">Mô tả</span>: <strong data-i18n="footer.descValue">Ứng dụng đồng hồ kim
+            &amp; đồng hồ số thời gian thực</strong></span>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <span><span data-i18n="footer.noteLabel">Ghi chú</span>: <strong data-i18n="footer.noteValue">Ý tưởng từ một bài
+            tập lập trình</strong></span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

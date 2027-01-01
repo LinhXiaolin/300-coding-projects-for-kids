@@ -1,0 +1,769 @@
+/* =========================================================
+   ChronoDial - Pastel Theme (Light & Dark Mode)
+   Palette: Trắng · Hồng · Tím · Xanh da trời · Xanh lá · Đỏ (Pastel)
+   ========================================================= */
+
+:root {
+  /* Core Pastel Palette */
+  --pastel-white: #ffffff;
+  --pastel-pink: #ffd6e8;
+  --pastel-pink-strong: #f48fb1;
+  --pastel-purple: #e6d6ff;
+  --pastel-purple-strong: #a78bfa;
+  --pastel-sky: #cfefff;
+  --pastel-sky-strong: #67c2f5;
+  --pastel-green: #d4f7dc;
+  --pastel-green-strong: #5fd17e;
+  --pastel-red: #ffd6d6;
+  --pastel-red-strong: #f47c88;
+
+  /* Light Theme Tokens */
+  --bg-page: #fdfbff;
+  --bg-gradient: radial-gradient(circle at 10% 12%, rgba(255, 214, 232, 0.58), transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(207, 239, 255, 0.62), transparent 44%),
+    radial-gradient(circle at 86% 88%, rgba(212, 247, 220, 0.56), transparent 44%),
+    radial-gradient(circle at 14% 86%, rgba(230, 214, 255, 0.56), transparent 46%),
+    radial-gradient(circle at 50% 50%, rgba(255, 214, 214, 0.28), transparent 55%);
+
+  --surface-card: rgba(255, 255, 255, 0.88);
+  --surface-subtle: #f8f5fc;
+  --dial-face: #ffffff;
+  --border-color: rgba(167, 139, 250, 0.3);
+  --border-strong: rgba(167, 139, 250, 0.55);
+
+  --text-primary: #2c2440;
+  --text-secondary: #685f82;
+  --text-muted: #8b81a6;
+
+  /* Analog Dial Colors */
+  --ring-stop-1: #f9b8d4;
+  --ring-stop-2: #cbb6fc;
+  --ring-stop-3: #9bdafa;
+  --ring-stop-4: #a7ebb8;
+  --tick-minor: #d9d0eb;
+  --tick-major: #8f77d6;
+  --num-color: #463a66;
+  --hand-hour: #7c5dc9;
+  --hand-minute: #389fd8;
+  --hand-second: #eb6b7a;
+  --center-outer: #7c5dc9;
+  --center-inner: #ffffff;
+
+  /* Pills & Controls */
+  --pill-pink-bg: #ffd6e8;
+  --pill-pink-text: #8c2f5b;
+  --pill-purple-bg: #e6d6ff;
+  --pill-purple-text: #563b8c;
+  --pill-green-bg: #d4f7dc;
+  --pill-green-text: #1b653e;
+
+  --seg-bg: #f1ecfb;
+  --seg-text: #655987;
+  --seg-active-bg: #ffffff;
+  --seg-active-text: #2c2440;
+  --seg-active-shadow: 0 3px 10px rgba(99, 77, 145, 0.14);
+
+  --meta-sky-bg: rgba(207, 239, 255, 0.58);
+  --meta-green-bg: rgba(212, 247, 220, 0.58);
+  --meta-red-bg: rgba(255, 214, 214, 0.58);
+
+  --shadow-card: 0 18px 45px rgba(99, 77, 145, 0.12), 0 4px 12px rgba(99, 77, 145, 0.06);
+  --shadow-btn: 0 6px 16px rgba(99, 77, 145, 0.1);
+  --shadow-dial: 0 14px 30px rgba(99, 77, 145, 0.14);
+}
+
+[data-theme="dark"] {
+  --bg-page: #14111e;
+  --bg-gradient: radial-gradient(circle at 10% 12%, rgba(244, 143, 177, 0.18), transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(103, 194, 245, 0.18), transparent 44%),
+    radial-gradient(circle at 86% 88%, rgba(95, 209, 126, 0.16), transparent 44%),
+    radial-gradient(circle at 14% 86%, rgba(167, 139, 250, 0.2), transparent 46%),
+    radial-gradient(circle at 50% 50%, rgba(244, 124, 136, 0.12), transparent 55%);
+
+  --surface-card: rgba(31, 26, 46, 0.86);
+  --surface-subtle: rgba(255, 255, 255, 0.05);
+  --dial-face: #1c172b;
+  --border-color: rgba(230, 214, 255, 0.16);
+  --border-strong: rgba(230, 214, 255, 0.34);
+
+  --text-primary: #faf8ff;
+  --text-secondary: #cbc2e0;
+  --text-muted: #9a90b8;
+
+  /* Analog Dial Colors (Dark) */
+  --ring-stop-1: #f48fb1;
+  --ring-stop-2: #b39ddb;
+  --ring-stop-3: #7cc9f5;
+  --ring-stop-4: #86e3a0;
+  --tick-minor: rgba(230, 214, 255, 0.22);
+  --tick-major: #cbb6fc;
+  --num-color: #ece6fa;
+  --hand-hour: #d5c1ff;
+  --hand-minute: #8ed6ff;
+  --hand-second: #ff9aa6;
+  --center-outer: #ffd6e8;
+  --center-inner: #1c172b;
+
+  /* Pills & Controls (Dark) */
+  --pill-pink-bg: rgba(244, 143, 177, 0.22);
+  --pill-pink-text: #ffd6e8;
+  --pill-purple-bg: rgba(167, 139, 250, 0.22);
+  --pill-purple-text: #e6d6ff;
+  --pill-green-bg: rgba(95, 209, 126, 0.2);
+  --pill-green-text: #c2f8cf;
+
+  --seg-bg: rgba(255, 255, 255, 0.06);
+  --seg-text: #bfb5da;
+  --seg-active-bg: rgba(207, 239, 255, 0.2);
+  --seg-active-text: #ffffff;
+  --seg-active-shadow: 0 3px 10px rgba(5, 3, 12, 0.35);
+
+  --meta-sky-bg: rgba(103, 194, 245, 0.14);
+  --meta-green-bg: rgba(95, 209, 126, 0.14);
+  --meta-red-bg: rgba(244, 124, 136, 0.14);
+
+  --shadow-card: 0 22px 55px rgba(5, 3, 12, 0.52), 0 4px 14px rgba(5, 3, 12, 0.32);
+  --shadow-btn: 0 6px 16px rgba(5, 3, 12, 0.28);
+  --shadow-dial: 0 14px 36px rgba(5, 3, 12, 0.45);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-page);
+  background-image: var(--bg-gradient);
+  color: var(--text-primary);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 32px);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Decorative Pastel Blobs */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(68px);
+  opacity: 0.42;
+  transition: opacity 0.3s ease;
+}
+
+[data-theme="dark"] .blob {
+  opacity: 0.18;
+}
+
+.blob-pink {
+  width: 300px;
+  height: 300px;
+  background: var(--pastel-pink);
+  top: -70px;
+  left: -50px;
+}
+
+.blob-purple {
+  width: 320px;
+  height: 320px;
+  background: var(--pastel-purple);
+  bottom: -90px;
+  left: 10%;
+}
+
+.blob-sky {
+  width: 300px;
+  height: 300px;
+  background: var(--pastel-sky);
+  top: -60px;
+  right: -50px;
+}
+
+.blob-green {
+  width: 280px;
+  height: 280px;
+  background: var(--pastel-green);
+  bottom: -80px;
+  right: 8%;
+}
+
+.blob-red {
+  width: 230px;
+  height: 230px;
+  background: var(--pastel-red);
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Main Shell */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-badge {
+  display: grid;
+  grid-template-columns: repeat(3, 8px);
+  gap: 4px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-btn);
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-pink { background: var(--pastel-pink-strong); }
+.dot-purple { background: var(--pastel-purple-strong); }
+.dot-sky { background: var(--pastel-sky-strong); }
+.dot-green { background: var(--pastel-green-strong); }
+.dot-red { background: var(--pastel-red-strong); }
+
+.app-title {
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.app-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* Header Actions (Language + Theme) */
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Language Switcher */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-btn);
+  backdrop-filter: blur(12px);
+  gap: 2px;
+}
+
+.lang-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+}
+
+.lang-btn:hover:not(.is-active) {
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+}
+
+.lang-btn.is-active {
+  background: var(--pill-purple-bg);
+  color: var(--pill-purple-text);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  backdrop-filter: blur(12px);
+  transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+  transform: scale(0.97);
+}
+
+.theme-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+[data-theme="light"] .theme-icon-moon { display: none; }
+[data-theme="dark"] .theme-icon-sun { display: none; }
+
+/* Clock Grid */
+.clock-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  padding: clamp(20px, 3.2vw, 28px);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pill-pink { background: var(--pill-pink-bg); color: var(--pill-pink-text); }
+.pill-purple { background: var(--pill-purple-bg); color: var(--pill-purple-text); }
+.pill-green { background: var(--pill-green-bg); color: var(--pill-green-text); }
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pastel-green-strong);
+  box-shadow: 0 0 0 0 rgba(95, 209, 126, 0.55);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(95, 209, 126, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(95, 209, 126, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(95, 209, 126, 0); }
+}
+
+/* Analog Clock */
+.analog-card {
+  justify-content: space-between;
+}
+
+.analog-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.analog-clock {
+  width: min(100%, 270px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(var(--shadow-dial));
+}
+
+.dial-outer {
+  fill: none;
+}
+
+.dial-face {
+  fill: var(--dial-face);
+  transition: fill 0.3s ease;
+}
+
+.tick-minor {
+  stroke: var(--tick-minor);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.tick-major {
+  stroke: var(--tick-major);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.dial-number {
+  fill: var(--num-color);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+}
+
+.dial-number.is-cardinal {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.hand line {
+  stroke-linecap: round;
+}
+
+.hand-hour line {
+  stroke: var(--hand-hour);
+  stroke-width: 6.5;
+}
+
+.hand-minute line {
+  stroke: var(--hand-minute);
+  stroke-width: 4.5;
+}
+
+.hand-second line {
+  stroke: var(--hand-second);
+  stroke-width: 2.4;
+}
+
+.hand-second-tail {
+  fill: var(--hand-second);
+}
+
+.dial-center-outer {
+  fill: var(--center-outer);
+}
+
+.dial-center-inner {
+  fill: var(--center-inner);
+}
+
+.hand-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 4px;
+  border-radius: 999px;
+}
+
+.swatch-purple { background: var(--hand-hour); }
+.swatch-sky { background: var(--hand-minute); }
+.swatch-red { background: var(--hand-second); }
+
+/* Digital Clock */
+.digital-card {
+  justify-content: space-between;
+}
+
+.digital-panel {
+  text-align: center;
+  padding: clamp(20px, 3.8vw, 30px) 16px;
+  border-radius: 22px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.digital-caption {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.digital-time-row {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.digital-time {
+  font-size: clamp(2.5rem, 6.2vw, 3.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.meridiem-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: var(--pill-pink-bg);
+  color: var(--pill-pink-text);
+}
+
+.digital-date {
+  margin-top: 10px;
+  font-size: clamp(0.92rem, 2.2vw, 1.02rem);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Settings Bar */
+.settings-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.setting-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--seg-bg);
+  border: 1px solid var(--border-color);
+}
+
+.seg-btn {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--seg-text);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seg-btn.is-active {
+  background: var(--seg-active-bg);
+  color: var(--seg-active-text);
+  box-shadow: var(--seg-active-shadow);
+}
+
+/* Meta Grid */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.meta-box {
+  padding: 12px 10px;
+  border-radius: 18px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.meta-sky { background: var(--meta-sky-bg); }
+.meta-green { background: var(--meta-green-bg); }
+.meta-red { background: var(--meta-red-bg); }
+
+.meta-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.meta-value {
+  font-size: 0.96rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  padding: 6px 10px;
+}
+
+.footer-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.footer-info strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.footer-sep {
+  color: var(--text-muted);
+}
+
+/* Accessibility */
+button:focus-visible {
+  outline: 2.5px solid var(--pastel-purple-strong);
+  outline-offset: 2px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 780px) {
+  .clock-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analog-clock {
+    width: min(100%, 245px);
+  }
+}
+
+@media (max-width: 460px) {
+  .app-header {
+    flex-wrap: wrap;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .settings-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meta-box {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
